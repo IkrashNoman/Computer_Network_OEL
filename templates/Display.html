@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" type="text/css">
+    <title>Display</title>
+</head>
+<body>
+    <header class = 'header'>
+        <div class = 'search-field' id = 'search-div'>
+        <form method  = 'post' class = 'search-field' id = 'search-form'>
+            <input type = 'text' id = 'search-bar' class = 'search-field' placeholder="Search Anything " name = 'search'>
+            <button id = 'search-button' class = 'search-field' type = 'submit'>Search</button>
+        </form>
+    </div>
+    </header>
+    <button onclick="window.history.back()" class = 'back-btn' id = 'back-btn'>Back</button>
+    <h1>Insights of the data</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>DNS</th>
+                <th>IP</th>
+                <th>Class</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if users %}
+            {% for user in users %}
+            <tr> <!-- Add <tr> to wrap each row -->
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td> <!-- 'name' should be 'username' -->
+                <td>{{ user.dns }}</td>
+                <td>{{ user.ip }}</td>
+                <td>{{ user.class }}</td> <!-- Added IP class to show in table -->
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+                <td colspan="5">No users found</td> <!-- Show message if no data -->
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</body>
+</html>

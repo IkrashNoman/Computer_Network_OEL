@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" type="text/css">
+    <title>Delete your data</title>
+</head>
+<body>
+    <button onclick="window.history.back()" class = 'back-btn' id = 'back-btn'>Back</button>
+    <!-- {% if error %}
+    <script>
+        alert('{{ error }}');
+    </script>
+    {% endif %} -->
+
+    <h1>Delete your data</h1>
+    <form method = 'post'>
+        <div>
+            <h1>Enter IP or DNS to Delete the data </h1>
+            <input type= "text" placeholder="Delete your data" name = "Delete">
+            <h1>Enter username to verify</h1>
+            <input type= "text" placeholder="Enter your username" name = "username">
+        </div>
+
+
+    </form>
+</body>
+</html>
